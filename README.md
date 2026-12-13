@@ -1,93 +1,123 @@
 # Flitz
 
-Flitz ist ein Python-artiger Ahead-of-Time-Compiler. Er übersetzt unterstützte Terminalprogramme in C++ und baut daraus native Programme. UI-Dateien werden als macOS-App mit Fenster gebaut.
+Flitz is a small Python-like ahead-of-time compiler. It translates a supported subset of terminal programs to C++ and builds native executables. Programs that use dynamic Python features run through Python 3. UI files are packaged as macOS apps with a native window and a WebKit-based interface.
 
-## Projektordner
+## Project layout
 
-- `src/flitz.py`: Compiler
-- `flitz`: Kommandozeilen-Starter
-- `examples/terminal`: Rechenbeispiele und Listen/Funktionen
-- `examples/extensions`: Datei-, Mathe- und Systembeispiele
-- `examples/ui`: Fenster und Canvas-Spiel-Demo
-- `build/programs`: kompilierte Terminalprogramme
-- `build/apps`: macOS-Apps und erzeugte Swift-Dateien
+- `src/flitz.py`: compiler implementation
+- `flitz`: command-line launcher
+- `examples/terminal`: arithmetic, lists, and functions
+- `examples/extensions`: file, math, and system examples
+- `examples/ui`: windows and a Canvas game demo
+- `build/programs`: compiled terminal programs
+- `build/apps`: macOS app bundles and generated Swift files
+- `docs/Flitz-Dokumentation.html`: full language guide
 
-## Benutzung
+## Requirements
 
-Im Projektordner:
+- Python 3 to run the compiler and dynamic programs
+- Clang++ to build native terminal programs
+- macOS and Swift (`swiftc`, usually provided by the Xcode Command Line Tools) to build UI apps
+
+Check your tools from Terminal:
+
+```sh
+python3 --version
+clang++ --version
+swiftc --version
+```
+
+## Build and run
+
+From the project directory:
 
 ```sh
 ./flitz examples/terminal/listen_funktionen.flz -O --run
 ```
 
-Mit `/use ui` in der ersten Zeile erzeugt Flitz eine macOS-App. `--run` öffnet sie nach dem Bau:
+Use `/use ui` at the beginning of a file to build a macOS app. `--run` opens it after building:
 
 ```sh
 ./flitz examples/ui/flappy_game.flz --run
 ```
 
-## Unterstützte Terminalsprache
+Other useful options:
 
-- Zahlen, Variablen, Rechenoperationen, Vergleiche, `if`/`else`, `for` und `range`
-- Eigene Funktionen mit Positionsargumenten und numerischem `return`
-- Ganzzahlenlisten: Literale, Index, Zuweisung, `.append()`, `len()`, `sum()` und `print()`
-- Wörterbücher mit Textschlüsseln und Ganzzahlwerten: Literale, Index, Zuweisung, `len()` und `print()`
-- Häufige eingebaute Funktionen: `print`, `range`, `abs`, `min`, `max`, `len`, `sum`
-- `/use math`: `math.pi`, `sqrt`, `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `log`, `log10`, `exp`, `floor`, `ceil`, `fabs`, `pow`
-- `/use fileh`: `fileh.open(path, "r"|"w"|"a")`, Datei `.read()`, `.write(text)`, `.close()`
-- `/use sys`: `sys.run(command)` und `sys.exit(code)`
-
-Beispiel für Listen, Dictionaries und Funktionen:
-
-```python
-def quadrat(x):
-    return x * x
-
-werte = [1, 2, 3]
-werte.append(quadrat(4))
-print(sum(werte))
-
-punkte = {"x": 3, "y": 7}
-punkte["x"] = quadrat(5)
-print(punkte["x"])
+```sh
+./flitz program.flz                 # build only
+./flitz program.flz --run            # build and run
+./flitz program.flz -O --run         # enable native C++ optimization
+./flitz program.flz -o output_name   # choose the output path
+./flitz program.flz --emit-c code.cpp # write generated C++ source
 ```
 
-## UI und Spiele
+Builds are placed in `build/programs` or `build/apps` by default. Dynamic programs also produce a Python file and a small shell launcher. Python 3 must be available when that launcher runs. `-O` affects the native C++ build; it does not optimize the Python runtime.
 
-`/use ui` aktiviert Fenster, Widgets, Canvas, Bilder, Sound und die Spiel-API. Spiel-Logik steht in normalen `def`-Funktionen und wird mit `game.on(...)` registriert. `examples/ui/flappy_game.flz` ist das vollständige Flappy-Beispiel.
+## Supported terminal language
 
-## Typen, Funktionen und Laufzeit
+The native compiler supports a limited set of numeric programs:
 
-Listen und Dictionaries mit beliebigen Python-Werten, eigene Funktionen mit Positions- und Schlüsselwortargumenten sowie Rückgaben mit beliebigen Typen funktionieren im dynamischen Modus. Flitz erkennt solche Programme und erstellt ein startbares Programm, das Python 3 verwendet. Dadurch stehen dort auch die Python-Built-ins und Sprachkonstrukte zur Verfügung. Rein numerische Programme im unterstützten Teilbereich werden weiterhin nativ mit C++ kompiliert. Der dynamische Modus ist flexibler, aber nicht schneller als CPython. JSON-Dateien können mit `/use fileh` über `json.loads`-basierte Hilfsfunktionen gelesen werden. `sys.run` führt den angegebenen Shell-Befehl mit den Rechten des aktuellen Benutzers aus. UI-Apps und `swiftc`-Builds benötigen macOS und die Xcode Command Line Tools.
+- Numbers, variables, arithmetic, comparisons, `if`/`else`, `for`, and `range`
+- Simple functions with positional integer arguments and integer return values
+- Integer lists with literals, indexing, assignment, `.append()`, `len()`, `sum()`, and `print()`
+- Dictionaries with text keys and integer values, including literals, indexing, assignment, `len()`, and `print()`
+- Common built-ins: `print`, `range`, `abs`, `min`, `max`, `len`, and `sum`
+- `/use math`: `math.pi`, `sqrt`, `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `log`, `log10`, `exp`, `floor`, `ceil`, `fabs`, and `pow`
+- `/use fileh`: `fileh.open(path, "r"|"w"|"a")`, then file `.read()`, `.write(text)`, and `.close()`
+- `/use sys`: `sys.run(command)` and `sys.exit(code)`
 
-Ein gemischtes Beispiel liegt unter `examples/terminal/dynamic_typen.flz`. Flitz erzeugt für dynamische Programme einen Startbefehl und eine gleichnamige `.py`-Datei im Build-Ordner. Voraussetzung dafür ist Python 3.
+Many Python features, including floats, strings, booleans, mixed-value lists and dictionaries, keyword arguments, and functions with values of any type, use the dynamic Python 3 runtime instead of the native compiler.
 
-## VS Code-Erweiterung
+Example:
 
-Unter `vscode-extension/` liegt die Flitz-Erweiterung mit Syntaxhervorhebung, Snippets sowie den Befehlen zum Kompilieren und Starten. Das installierbare VSIX-Paket ist `vscode-extension/packages/flitz-language-0.1.0.vsix`. Installiere es in VS Code über **Extensions → … → Install from VSIX…**. Die Erweiterung sucht im geöffneten Flitz-Projekt nach `src/flitz.py` oder `flitz`; alternativ lässt sich `flitz.compilerPath` setzen.
+```python
+def square(x):
+    return x * x
 
-### Spiel-API
+values = [1, 2, 3]
+values.append(square(4))
+print(sum(values))
 
-Ein Spiel startet mit `game = fz.game(titel, width=..., height=...)`, danach `game.run()`. Registriere normale Flitz-Funktionen als Callbacks:
+points = {"x": 3, "y": 7}
+points["x"] = square(5)
+print(points["x"])
+```
+
+## Extensions
+
+Put extension directives at the very top of the `.flz` file, one per line. Available extensions are `/use ui`, `/use math`, `/use fileh`, and `/use sys`.
+
+- `/use math` enables math functions and constants.
+- `/use fileh` provides text file operations and simple JSON string/number helpers. For general JSON parsing, use Python's `json` module in dynamic programs.
+- `/use sys` provides `sys.run()` for shell commands and `sys.exit()` to end the program. Shell commands run with the current user's permissions.
+- `/use ui` enables windows, widgets, Canvas, images, sound, and the small game API.
+
+## UI and games
+
+The UI API is described in detail in [`docs/Flitz-Dokumentation.html`](docs/Flitz-Dokumentation.html). A minimal window can be written like this:
 
 ```python
 /use ui
-game = fz.game("Spiel", width=420, height=640)
-bird = fz.sprite("bird.png", x=90, y=250, width=34, height=26)
-bird.init()
-
-def update(dt):
-    bird.y += 120 * dt
-
-def draw(dt):
-    game.clear()
-    game.draw(bird)
-
-game.on("update", update)
-game.on("draw", draw)
-game.run()
+window = fz.window("My first app", width=520, height=360)
+title = fz.label("Welcome to Flitz!")
+field = fz.input("Your name")
+button = fz.button("Greet")
+button.on("click", "title.set_text('Hello, ' + field.value())")
+window.init()
 ```
 
-`update` erhält `event.dt` in Sekunden; `game.keys` enthält den Zustand der Tasten. Zeichenmethoden sind `game.clear(farbe)`, `game.rect(x,y,breite,höhe,farbe)`, `game.circle(x,y,radius,farbe)`, `game.text(text,x,y,farbe,größe)`, `game.draw(sprite)` und `game.collides(a,b)`. Weitere Spiel-Events sind `keydown`, `keyup` und `click`. Ein vollständiges kleines Beispiel ist `examples/ui/flappy_game.flz`.
+For games, create the game first, then create each shape or sprite in a variable. Call `.init()` to show a game object and `.del()` to remove it. Register functions with `game.on(...)`. The game API provides a frame loop, keyboard and mouse events, sprites, rectangle-based collision checks, and 2D drawing. It is a small Canvas API, not a full game engine. The Flappy-style example is in `examples/ui/flappy_game.flz`.
 
-Spielobjekte werden in Variablen erstellt. `.init()` zeigt sie im Spiel, `.del()` entfernt sie; ein weiteres `.init()` zeigt sie wieder. Attribute wie `x`, `y`, `width`, `height`, `color` und `value` sind veränderbar. Die Spiel-API bietet eine zentrale Schleife, Tastatur-/Maus-Events, Sprites, Kollisionserkennung und 2D-Zeichnen. Eine separate Physik-Engine, Tilemaps, Partikelsysteme und Gamepad-Unterstützung fehlen noch.
+## VS Code extension
+
+The `vscode-extension/` directory contains syntax highlighting, snippets, and commands for compiling and running `.flz` files. Open the Flitz project folder in VS Code. The extension searches for `src/flitz.py` or the `flitz` launcher; alternatively, set `flitz.compilerPath`.
+
+Install a packaged VSIX from VS Code using **Extensions → … → Install from VSIX…**, or use:
+
+```sh
+code --install-extension PATH_TO_VSIX
+```
+
+## Full documentation
+
+Read the [complete Flitz language guide](https://flitz-language.netlify.app/), which covers installation, syntax, runtime modes, extensions, files, UI, events, games, and troubleshooting.

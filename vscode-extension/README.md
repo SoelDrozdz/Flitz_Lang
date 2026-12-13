@@ -1,7 +1,7 @@
-# Flitz Language für VS Code
+# Flitz Language for VS Code
 
-Syntaxhervorhebung und Snippets für `.flz` sowie die Befehle **Flitz: Kompilieren** und **Flitz: Kompilieren und starten**.
+Syntax highlighting and snippets for `.flz` files, plus the **Flitz: Compile** and **Flitz: Compile and Run** commands.
 
-Öffne den Flitz-Projektordner in VS Code. Die Erweiterung sucht dort nach `src/flitz.py` oder `flitz`. Alternativ kannst du unter `flitz.compilerPath` einen Pfad zum Compiler eintragen.
+Open the Flitz project folder in VS Code. The extension searches for `src/flitz.py` or the `flitz` launcher. Alternatively, set `flitz.compilerPath` to the compiler or launcher path.
 
-Installieren: `code --install-extension flitz-language-0.1.0.vsix` oder im Extensions-Menü über **Install from VSIX...**.
+Install a VSIX package with `code --install-extension PATH_TO_VSIX`, or use **Extensions → … → Install from VSIX…** in VS Code.
