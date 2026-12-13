@@ -1,98 +1,183 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flitz – Dokumentation</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ausführliches Handbuch für Flitz: Installation, Sprache, Compiler, Erweiterungen, UI, Spiele und Fehlerhilfe.">
+<title>Flitz – vollständiges Handbuch</title>
 <style>
-:root{color-scheme:light dark;--bg:#101722;--panel:#172231;--ink:#e7edf5;--muted:#a9b5c5;--accent:#78a9ff;--line:#2b3a4d;--code:#0b111a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,sans-serif}header{padding:52px 24px;background:linear-gradient(130deg,#16263c,#1b3657);border-bottom:1px solid var(--line)}header,main{padding-left:max(24px,calc((100vw - 1000px)/2));padding-right:max(24px,calc((100vw - 1000px)/2))}h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;margin:0 0 12px}h2{margin-top:54px;padding-bottom:8px;border-bottom:1px solid var(--line)}h3{margin-top:30px;color:var(--accent)}p,li{color:var(--muted)}a{color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:24px}nav a{text-decoration:none}.tag{display:inline-block;padding:3px 10px;border:1px solid #456184;border-radius:20px;color:#c5d9fa;font-size:.86rem}main{padding-top:24px;padding-bottom:80px}.note{padding:14px 18px;background:var(--panel);border-left:3px solid var(--accent);border-radius:4px}pre{overflow:auto;padding:18px;background:var(--code);border:1px solid var(--line);border-radius:10px;color:#dce7f5;font:14px/1.55 ui-monospace,SFMono-Regular,monospace}code{font:0.92em ui-monospace,SFMono-Regular,monospace;color:#c3d8ff}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink)}footer{border-top:1px solid var(--line);padding:24px;color:var(--muted)}
+:root{color-scheme:dark;--bg:#0d1420;--panel:#151f2e;--panel2:#1b293b;--ink:#edf3fb;--muted:#b3c0d0;--accent:#8db7ff;--line:#2b3b50;--code:#080e17;--width:1440px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent)}a:hover{color:#c4d9ff}header{padding:42px 28px 36px;background:linear-gradient(125deg,#14253b,#203d60);border-bottom:1px solid var(--line)}.hero{max-width:var(--width);margin:auto}h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1;margin:14px 0}.subtitle{max-width:850px;color:#d0dced;font-size:1.12rem}.tag{display:inline-block;padding:3px 11px;border:1px solid #6280a8;border-radius:20px;color:#d9e8ff;font-size:.84rem}.layout{max-width:var(--width);margin:auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:38px;padding:28px}.sidebar{align-self:start;position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:13px}.sidebar strong{display:block;margin:0 0 8px}.sidebar ol{margin:0;padding:0;list-style:none;counter-reset:chap}.sidebar li{counter-increment:chap}.sidebar a{display:block;padding:5px 8px;border-radius:7px;color:var(--muted);font-size:.92rem;text-decoration:none}.sidebar a::before{content:counter(chap) ". ";color:#7188a6}.sidebar a:hover{background:var(--panel2);color:var(--ink)}main{min-width:0;padding-bottom:80px}section{padding:0 0 22px;margin:0 0 35px;border-bottom:1px solid var(--line)}h2{font-size:1.8rem;line-height:1.25;margin:0 0 14px;padding-top:8px}h3{font-size:1.22rem;color:var(--accent);margin:29px 0 7px}h4{margin:20px 0 5px}p,li{color:var(--muted)}li+li{margin-top:5px}.lead{font-size:1.08rem;color:#d3ddeb}.card{padding:16px 19px;background:var(--panel);border:1px solid var(--line);border-radius:11px;margin:18px 0}.note{border-left:4px solid var(--accent)}.warning{border-left:4px solid #ffd28a}.success{border-left:4px solid #a7e0c1}pre{overflow:auto;padding:17px 19px;background:var(--code);border:1px solid var(--line);border-radius:10px;color:#e1ebf8;font:14px/1.58 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:4}code{font:.91em ui-monospace,SFMono-Regular,Menlo,monospace;color:#c8dcff;background:#172439;padding:.08em .28em;border-radius:4px}pre code{padding:0;background:none;color:inherit}table{width:100%;border-collapse:collapse;margin:15px 0;display:block;overflow-x:auto}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;min-width:145px}th{color:var(--ink);background:var(--panel)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.mini{padding:13px 15px;background:var(--panel);border:1px solid var(--line);border-radius:9px}.mini p{margin:5px 0}.crumb{font-size:.88rem;color:#9eafc5}.chapter-nav{display:flex;justify-content:space-between;gap:12px;margin:25px 0}.chapter-nav a{padding:9px 13px;background:var(--panel);border:1px solid var(--line);border-radius:8px;text-decoration:none}footer{max-width:var(--width);margin:auto;padding:20px 28px 42px;color:var(--muted);border-top:1px solid var(--line)}@media(max-width:900px){.layout{grid-template-columns:1fr;padding:20px}.sidebar{position:relative;top:auto;max-height:300px}.sidebar ol{columns:2}.hero{padding:0 2px}}@media(max-width:560px){header{padding:30px 19px}.layout{padding:15px}.sidebar ol{columns:1}body{font-size:15px}pre{font-size:12.5px;padding:13px}h2{font-size:1.55rem}}
 </style>
 </head>
 <body>
-<header><span class="tag">Flitz · Sprachhandbuch</span><h1>Flitz</h1><p>Python-artige Sprache für native Zahlenprogramme, dynamische Skripte und kleine macOS-Spiele.</p><nav><a href="#installation">Installation</a><a href="#start">Schnellstart</a><a href="#syntax">Syntax</a><a href="#extensions">Erweiterungen</a><a href="#spiele">Spiele</a><a href="#editor">VS Code</a><a href="#grenzen">Laufzeit</a></nav></header>
+<header id="oben"><div class="hero"><span class="tag">Flitz · Sprachhandbuch</span><h1>Flitz</h1><p class="subtitle">Das ausführliche Handbuch zum Installieren, Schreiben, Bauen und Verstehen von Flitz-Programmen. Flitz verbindet Python-ähnliche Syntax mit einem kleinen nativen Compiler, einem Python-Laufzeitpfad und einer UI- und Spielumgebung für macOS.</p><p><a href="https://github.com/SoelDrozdz/Flitz_Lang">Quellcode und aktuelle Beispiele auf GitHub</a></p></div></header>
+<div class="layout">
+<aside class="sidebar" aria-label="Kapitelübersicht"><strong>Kapitel auswählen</strong><ol>
+<li><a href="#ueberblick">Was Flitz ist</a></li><li><a href="#installation">Installation</a></li><li><a href="#ablauf">Bauen und Starten</a></li><li><a href="#grundlagen">Grundsyntax</a></li><li><a href="#daten">Datentypen und Sammlungen</a></li><li><a href="#funktionen">Funktionen und Built-ins</a></li><li><a href="#modi">Compiler und Laufzeitmodi</a></li><li><a href="#extensions">Erweiterungen</a></li><li><a href="#dateien">Dateien und JSON</a></li><li><a href="#sys">Systemzugriff</a></li><li><a href="#ui">Fenster und UI</a></li><li><a href="#events">Elemente und Events</a></li><li><a href="#spiele">Spiele</a></li><li><a href="#app">macOS-App erstellen</a></li><li><a href="#vscode">VS Code</a></li><li><a href="#fehler">Fehler finden</a></li><li><a href="#referenz">Referenz und Grenzen</a></li>
+</ol></aside>
 <main>
-<h2 id="installation">1. Installation</h2>
-<p>Flitz benötigt macOS, Python 3 und Clang++. Für UI-Apps und Spiele brauchst du außerdem Swift aus den Xcode Command Line Tools.</p>
-<ol><li>Lade das Flitz-Projekt herunter oder klone das Projektverzeichnis.</li><li>Öffne Terminal und wechsle in den Projektordner.</li><li>Prüfe, dass <code>python3</code>, <code>clang++</code> und für Apps <code>swiftc</code> erreichbar sind.</li></ol>
-<pre><code>cd /Users/&lt;name&gt;/Documents/flitz_lang
-./flitz examples/terminal/dynamic_typen.flz --run</code></pre>
-<p>Mit der VS-Code-Erweiterung kannst du die Datei lokal installieren: Extensions → … → Install from VSIX… und <code>vscode-extension/packages/flitz-language-0.1.0.vsix</code> auswählen.</p>
+<section id="ueberblick"><p class="crumb">Kapitel 1</p><h2>Was Flitz ist</h2><p class="lead">Flitz ist eine kleine, Python-artige Sprache und ein Compiler-Projekt. Quelldateien enden normalerweise auf <code>.flz</code>. Der Starter <code>./flitz</code> liest die Datei und entscheidet anhand des verwendeten Codes, welchen Ausgabepfad es benutzt.</p><p>Das Projekt hat drei verschiedene Ausführungswege. Einfacher, unterstützter Zahlencode kann zu einem nativen C++-Programm übersetzt werden. Viele dynamische Python-Sprachmerkmale werden in eine Python-Datei übernommen und mit Python 3 ausgeführt. Dateien mit <code>/use ui</code> werden in HTML und JavaScript übersetzt und unter macOS in ein App-Paket mit einem nativen Cocoa-Fenster eingebettet.</p><div class="card note"><strong>Wichtig zur Geschwindigkeit:</strong> Der native Pfad kann bei einfachen Rechenprogrammen eine schnelle ausführbare Datei erzeugen. Dynamische Programme laufen über Python 3 und erhalten dadurch keine automatische Beschleunigung. UI- und Spielcode läuft in einer WebKit-Ansicht im App-Fenster.</div><p>Dieses Handbuch beschreibt den Stand des Compilers, der im Projekt liegt. Flitz implementiert nicht die vollständige Python-Sprache: Was nicht in der nativen Teilmenge liegt, kann oft im dynamischen Python-Pfad laufen, UI-Dateien haben jedoch eigene und engere Regeln.</p></section>
 
-<h2 id="start">2. Schnellstart</h2>
-<p>Speichere Code mit der Endung <code>.flz</code>. Terminalprogramme kompilierst und startest du mit:</p>
-<pre><code>./flitz examples/terminal/listen_funktionen.flz -O --run</code></pre>
-<p>Ohne <code>--run</code> wird nur gebaut. Die Ausgabe landet unter <code>build/programs</code>. UI-Dateien mit <code>/use ui</code> erzeugen eine Swift-Datei und eine startbare macOS-App in <code>build/apps</code>.</p>
+<section id="installation"><p class="crumb">Kapitel 2</p><h2>Installation</h2><h3>Voraussetzungen</h3><table><thead><tr><th>Komponente</th><th>Wofür gebraucht</th><th>Prüfen</th></tr></thead><tbody><tr><td>macOS</td><td>Für den Starter und insbesondere UI-Apps und Spiele, weil der App-Builder Cocoa und WebKit nutzt.</td><td><code>sw_vers</code></td></tr><tr><td>Python 3</td><td>Startet den Compiler und führt dynamische Programme aus.</td><td><code>python3 --version</code></td></tr><tr><td>Clang++</td><td>Kompiliert den nativen C++-Pfad.</td><td><code>clang++ --version</code></td></tr><tr><td>Swift-Compiler</td><td>Baut das macOS-App-Paket für <code>/use ui</code>.</td><td><code>swiftc --version</code></td></tr><tr><td>Xcode Command Line Tools</td><td>Stellen üblicherweise Clang, Swift und macOS-SDKs bereit.</td><td><code>xcode-select -p</code></td></tr></tbody></table><h3>Projekt beziehen und starten</h3><p>Klone das Repository oder lade es als ZIP herunter. Öffne Terminal, gehe in den entpackten Ordner und mache den Starter ausführbar, falls nötig:</p><pre><code>cd ~/Documents/flitz_lang
+chmod +x flitz
+./flitz examples/terminal/dynamic_typen.flz --run</code></pre><p>Alternativ kann der Compiler direkt mit Python gestartet werden:</p><pre><code>python3 src/flitz.py examples/terminal/listen_funktionen.flz -O --run</code></pre><p>Der Starter <code>flitz</code> ruft <code>src/flitz.py</code> auf. Für die Beispiele wird angenommen, dass du im Projektordner stehst. Von einem anderen Verzeichnis aus verwende den vollständigen Pfad zum Starter und zur Quelldatei.</p><div class="card warning"><strong>Installationsskript:</strong> Im Repository liegt <code>install.sh</code>. Lies es vor der Ausführung, damit klar ist, welche Dateien es installiert oder ändert. Eine projektweite, plattformunabhängige Paketinstallation ist derzeit nicht eingerichtet.</div></section>
 
-<h2 id="syntax">3. Sprachsyntax</h2>
-<h3>Variablen, Bedingungen und Schleifen</h3>
-<pre><code>zahl = 12
-if zahl &gt; 10:
-    print("groß")
+<section id="ablauf"><p class="crumb">Kapitel 3</p><h2>Eine Flitz-Datei bauen und starten</h2><h3>Datei schreiben</h3><p>Erstelle eine Textdatei mit der Endung <code>.flz</code>, zum Beispiel <code>hallo.flz</code>:</p><pre><code>name = "Mira"
+print("Hallo, " + name)</code></pre><p>Speichere sie im Projektordner oder gib ihren Pfad beim Befehl an. Direktiven <code>/use ...</code> müssen am Dateianfang stehen, eine pro Zeile, noch vor dem Code.</p><h3>Compiler-Befehle</h3><pre><code>./flitz datei.flz                   # bauen
+./flitz datei.flz --run             # bauen und anschließend starten
+./flitz datei.flz -O --run          # nativen Modus mit -O3 bauen und starten
+./flitz datei.flz -o meinprogramm   # Ausgabepfad/Namen setzen
+./flitz datei.flz --emit-c code.cpp # generierten C++-Quelltext ausgeben</code></pre><table><thead><tr><th>Option</th><th>Bedeutung</th></tr></thead><tbody><tr><td><code>source</code></td><td>Pflichtargument: Pfad zur <code>.flz</code>-Quelldatei.</td></tr><tr><td><code>--run</code></td><td>Startet das erzeugte Terminalprogramm oder öffnet die fertige macOS-App.</td></tr><tr><td><code>-O</code></td><td>Wählt beim nativen Build <code>-O3</code> statt <code>-O0</code>. Im Python-Dynamikpfad stellt das keine Compileroptimierung bereit.</td></tr><tr><td><code>-o</code>, <code>--output</code></td><td>Legt Namen und Pfad der erzeugten Datei fest. Für UI-Dateien sollte der App-Pfad auf <code>.app</code> enden.</td></tr><tr><td><code>--emit-c PFAD</code></td><td>Schreibt für den nativen Modus den übersetzten C++-Text, ohne ihn zu kompilieren. Für UI-Dateien nicht verfügbar.</td></tr></tbody></table><h3>Wo landen die Dateien?</h3><p>Standardmäßig legt der Compiler Terminal-Builds in <code>build/programs</code> und UI-Apps in <code>build/apps</code> ab. <code>build/</code> wird bei Bedarf erstellt. Dynamische Programme erzeugen zusätzlich eine gleichnamige <code>.py</code>-Datei neben dem Starterprogramm. Dieser Starter ist ein Shell-Skript, das Python 3 für die generierte Datei aufruft.</p></section>
+
+<section id="grundlagen"><p class="crumb">Kapitel 4</p><h2>Grundsyntax</h2><h3>Einrückung, Kommentare und Anweisungen</h3><p>Flitz verwendet die Python-Syntaxanalyse. Einrückung markiert eingerückte Blöcke; verwende am besten überall vier Leerzeichen. Kommentare beginnen mit <code>#</code>. Schreibe einfache Anweisungen jeweils in eine eigene Zeile.</p><pre><code># Ein Kommentar
+preis = 12.5
+if preis &gt; 10:
+    print("teuer")
 else:
-    print("klein")
+    print("günstig")</code></pre><h3>Variablen und Werte</h3><p>Variablen entstehen bei der Zuweisung. Es gibt keine Deklaration mit <code>let</code> oder einen Typ vor dem Namen. Im nativen Pfad leitet Flitz den Typ aus dem ersten Wert ab; im Python-Pfad bleibt der Typ dynamisch.</p><pre><code>anzahl = 7
+preis = 2.45
+text = "Flitz"
+aktiv = True</code></pre><h3>Operatoren</h3><table><thead><tr><th>Art</th><th>Schreibweisen</th><th>Hinweise</th></tr></thead><tbody><tr><td>Rechnen</td><td><code>+ - * / // %</code></td><td>Native Division mit Ganzzahlwerten ist C++-Ganzzahldivision. Der dynamische Modus folgt Python.</td></tr><tr><td>Vergleichen</td><td><code>== != &lt; &lt;= &gt; &gt;=</code></td><td>Der native Compiler unterstützt einen Vergleich pro Ausdruck.</td></tr><tr><td>Logik</td><td><code>and or not</code></td><td>Im dynamischen Pfad verfügbar. UI-Spielcode übersetzt einfache logische Ausdrücke in JavaScript.</td></tr><tr><td>Zusammengesetzte Zuweisung</td><td><code>+= -= *= //= %=</code></td><td>Unterstützung im nativen Pfad ist begrenzt; dynamischer Modus hat Pythons Regeln.</td></tr></tbody></table><h3>Bedingungen und Schleifen</h3><pre><code>punkte = 3
+if punkte &gt;= 3:
+    print("gewonnen")
+else:
+    print("weiter spielen")
 
-for i in range(5):
-    print(i)</code></pre>
-<h3>Listen und Dictionaries</h3>
-<p>Im dynamischen Modus funktionieren Python-Listen und Dictionaries mit gemischten Werten:</p>
-<pre><code>werte = [12, 3.5, "hallo", True]
+for i in range(1, 4):
+    print(i)
+
+while punkte &gt; 0:
+    punkte -= 1</code></pre><p>Der native Compiler unterstützt <code>if</code>/<code>else</code> und <code>for</code> über <code>range()</code> oder eine native Liste. <code>while</code> wird in den dynamischen Modus geschaltet. Ein <code>for</code> in einer UI-Datei wird als JavaScript-<code>for...of</code> umgesetzt; dort muss der Ausdruck iterierbar sein.</p></section>
+
+<section id="daten"><p class="crumb">Kapitel 5</p><h2>Datentypen, Listen und Dictionaries</h2><h3>Werte im dynamischen Modus</h3><p>Wenn ein Programm Python-Werte wie Text oder Wahrheitswerte, Listen, Dictionaries, Tupel, Mengen oder komplexere Python-Konstrukte verwendet, wählt Flitz den dynamischen Pfad. Dort kann eine Liste Werte unterschiedlichen Typs enthalten, und Rückgaben von Funktionen dürfen Zahlen, Zeichenketten, Wahrheitswerte oder Sammlungen sein.</p><pre><code>werte = [12, 3.5, "hallo", True]
 werte.append(False)
 print(werte[1])
 
 person = {"name": "Mira", "alter": 27, "aktiv": True}
 person["alter"] = 28
-print(person["name"])</code></pre>
-<h3>Eigene Funktionen</h3>
-<pre><code>def begruessung(name, anzahl=1):
+print(person["name"])
+
+paar = ("x", 4)
+farben = {"blau", "grün"}</code></pre><h3>Listen</h3><p>Listen sind geordnet und veränderbar. Indizes beginnen bei <code>0</code>. Im dynamischen Modus stehen Python-Operationen wie Indexzugriff, Slicing, <code>append</code>, <code>pop</code>, <code>remove</code>, <code>sort</code>, <code>len()</code>, Schleifen und List-Comprehensions zur Verfügung.</p><pre><code>zahlen = [4, 1, 9]
+zahlen.append(7)
+zahlen[0] = 5
+print(zahlen[0])
+print(len(zahlen))</code></pre><h3>Dictionaries</h3><p>Dictionaries speichern Schlüssel-Wert-Paare. Werte können gemischt sein. Zugriff und Änderung erfolgen mit eckigen Klammern; fehlende Schlüssel lösen in Python einen Fehler aus.</p><pre><code>spieler = {"name": "Ada", "leben": 3, "lebt": True}
+spieler["leben"] = spieler["leben"] - 1
+print(spieler["name"])
+print(spieler)</code></pre><h3>Grenzen des nativen Containerpfads</h3><p>Der C++-Compiler besitzt eine kleine Container-Umsetzung: Listen sind Vektoren von Ganzzahlen, Dictionaries Zuordnungen von Textschlüsseln zu Ganzzahlen. Er unterstützt dort Literale, Indexzugriffe, Zuweisungen, Listen-<code>append</code>, <code>len</code>, <code>sum</code>, Schleifen über Listen sowie Ausgabe. Gemischte Typen und beliebige Python-Objekte gehören zum dynamischen Modus.</p><div class="card warning">Wenn du gemischte Werte brauchst, verwende den dynamischen Modus und plane Python 3 als Laufzeit ein.</div></section>
+
+<section id="funktionen"><p class="crumb">Kapitel 6</p><h2>Eigene Funktionen und eingebaute Funktionen</h2><h3>Eigene Funktionen</h3><p>Funktionen werden mit <code>def</code> definiert. Im dynamischen Modus unterstützt Flitz die Python-Funktionssyntax mit Positionsargumenten, Standardwerten, Schlüsselwortargumenten und beliebigen Rückgabewerten.</p><pre><code>def begruessung(name, anzahl=1):
     return ("Hallo, " + name + "! ") * anzahl
 
-print(begruessung("Mira", anzahl=2))</code></pre>
-<p>Im dynamischen Modus stehen Python-Built-ins wie <code>print</code>, <code>len</code>, <code>sum</code>, <code>sorted</code>, <code>enumerate</code> und weitere zur Verfügung.</p>
+print(begruessung("Mira", anzahl=2))
 
-<h2 id="extensions">4. Erweiterungen</h2>
-<p>Direktiven stehen am Dateianfang. Mehrere Erweiterungen können kombiniert werden.</p>
-<table><thead><tr><th>Direktive</th><th>Beispiele</th></tr></thead><tbody>
-<tr><td><code>/use math</code></td><td><code>math.sqrt(81)</code>, <code>math.sin(x)</code>, <code>math.pi</code></td></tr>
-<tr><td><code>/use fileh</code></td><td><code>fileh.open("daten.txt", "r")</code>, Datei <code>.read()</code>, <code>.write(text)</code>, <code>.close()</code>; JSON-Hilfen <code>fileh.json_string(text, key)</code> und <code>fileh.json_number(text, key)</code>.</td></tr>
-<tr><td><code>/use sys</code></td><td><code>sys.run("echo Hallo")</code> und <code>sys.exit(0)</code>. Shell-Befehle laufen mit den Rechten des aktuellen Benutzers.</td></tr>
-<tr><td><code>/use ui</code></td><td>Fenster, Widgets und Spiel-API für macOS.</td></tr>
-</tbody></table>
-<pre><code>/use fileh
+def beschreibe(wert):
+    if wert:
+        return "gesetzt"
+    return "leer"</code></pre><p>Im nativen Compiler sind Funktionen eingeschränkter: Parameter und Rückgaben sind Ganzzahlen, die Funktionen sind auf positionale Argumente ausgelegt, und viele dynamische Konstrukte führen zum Python-Pfad.</p><h3>Häufige Python-Built-ins</h3><p>Im dynamischen Modus kommen eingebaute Funktionen von Python. Beispiele: <code>print</code>, <code>len</code>, <code>range</code>, <code>abs</code>, <code>min</code>, <code>max</code>, <code>sum</code>, <code>sorted</code>, <code>enumerate</code>, <code>zip</code>, <code>str</code>, <code>int</code>, <code>float</code>, <code>bool</code>, <code>type</code>, <code>list</code>, <code>dict</code> und <code>open</code>. Das sind Python-Funktionen, keine eigens in Flitz nachgebauten Implementierungen. Verfügbarkeit und Verhalten richten sich nach Python.</p><p>Im nativen Teilbereich speziell umgesetzt: <code>print</code> (ein Argument), <code>range</code> (ein bis drei Zahlen), <code>abs</code>, <code>min</code>, <code>max</code>, <code>len</code> und <code>sum</code> für unterstützte Typen. Andere Funktionsaufrufe lösen normalerweise den dynamischen Pfad aus.</p></section>
+
+<section id="modi"><p class="crumb">Kapitel 7</p><h2>Compiler- und Laufzeitmodi</h2><h3>Nativer C++-Modus</h3><p>Ein ausgewählter, statisch einfacher Teil der Sprache wird in C++ umgewandelt und mit <code>clang++</code> kompiliert. Das Ergebnis ist ein direkt ausführbares Programm für die Build-Plattform. Mit <code>-O</code> verwendet Flitz <code>-O3</code>. Über <code>--emit-c datei.cpp</code> lässt sich der erzeugte Text ansehen.</p><h3>Dynamischer Python-Modus</h3><p>Wenn Flitz bestimmte dynamische Syntax erkennt – etwa Listen, Dictionaries, Funktionen, Text- oder Bool-Werte, Schlüsselwortargumente, Comprehensions, Klassen, <code>while</code>, <code>try</code> oder Imports – schreibt es eine Python-Datei und einen ausführbaren Starter. Flitz führt dabei keine eigene Typprüfung für alle Python-Funktionen durch. Python 3 muss beim späteren Start verfügbar sein.</p><h3>UI-Modus</h3><p><code>/use ui</code> wählt den UI-Compiler. Er erzeugt HTML und JavaScript und bettet diese in ein macOS-App-Paket ein. Eine installierte App enthält einen nativen Cocoa-Fensterrahmen; Widgets und Zeichenfläche werden in WebKit gerendert. UI-Dateien folgen einer begrenzten, eigens übersetzten Syntax und wechseln nicht in den normalen dynamischen Python-Modus.</p><table><thead><tr><th>Modus</th><th>Ausgabe</th><th>Laufzeit-Voraussetzung</th></tr></thead><tbody><tr><td>Nativer Zahlencode</td><td>Ausführbare Datei</td><td>Keine Python-Laufzeit nach dem Build nötig</td></tr><tr><td>Dynamisches Skript</td><td>Starter plus generierte <code>.py</code>-Datei</td><td>Python 3 muss installiert sein</td></tr><tr><td>UI / Spiel</td><td><code>.app</code>-Paket und Swift-Datei</td><td>macOS; Swift-Compiler und Xcode Command Line Tools zum Bauen</td></tr></tbody></table></section>
+
+<section id="extensions"><p class="crumb">Kapitel 8</p><h2>Erweiterungen und Direktiven</h2><p>Eine Erweiterung wird über <code>/use NAME</code> am Dateianfang aktiviert. Mehrere Direktiven sind möglich und stehen vor dem normalen Code.</p><pre><code>/use math
+/use fileh
+
+wert = math.sqrt(81)
+print(wert)</code></pre><table><thead><tr><th>Direktive</th><th>Funktionen</th><th>Oberfläche</th></tr></thead><tbody><tr><td><code>/use math</code></td><td>Mathemodul</td><td><code>math.pi</code> und unten aufgeführte Funktionen; dynamisch nutzt Python <code>math</code>.</td></tr><tr><td><code>/use fileh</code></td><td>Datei- und JSON-Hilfen</td><td><code>fileh.open</code>, Dateioperationen, <code>json_string</code>, <code>json_number</code>.</td></tr><tr><td><code>/use sys</code></td><td>Begrenzter Systemzugriff</td><td><code>sys.run(command)</code>, <code>sys.exit(code)</code>.</td></tr><tr><td><code>/use ui</code></td><td>macOS-Fenster, Widgets und Spiel-API</td><td><code>fz.window</code>, <code>fz.button</code>, <code>fz.game</code> usw.</td></tr></tbody></table><h3>Math-API</h3><p>Im nativen Pfad gibt es <code>math.pi</code>, <code>sqrt</code>, <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>asin</code>, <code>acos</code>, <code>atan</code>, <code>log</code>, <code>log10</code>, <code>exp</code>, <code>floor</code>, <code>ceil</code>, <code>fabs</code> und <code>pow</code>. Dynamisch wird Pythons <code>math</code>-Modul eingebunden.</p><pre><code>/use math
+
+radius = 3.0
+flaeche = math.pi * math.pow(radius, 2)
+print(flaeche)
+print(math.sqrt(81))</code></pre><p>Wenn ein Math-Aufruf im nativen Modus einen Float ergibt, speichert der Compiler die Variable als Float. Definiere eine Variable nicht zuerst als Ganzzahl und weise ihr später einen Float zu.</p></section>
+
+<section id="dateien"><p class="crumb">Kapitel 9</p><h2>Dateien und JSON mit <code>fileh</code></h2><h3>Textdateien</h3><p><code>fileh.open(pfad, modus)</code> nimmt einen Pfad und Dateimodus entgegen. Der native Pfad unterstützt <code>"r"</code> zum Lesen, <code>"w"</code> zum neu Schreiben/Überschreiben und <code>"a"</code> zum Anhängen. Verwende <code>.read()</code>, <code>.write(text)</code> und <code>.close()</code>.</p><pre><code>/use fileh
+
 f = fileh.open("notiz.txt", "w")
 f.write("Hallo aus Flitz!\n")
-f.close()</code></pre>
+f.close()
 
-<h2 id="spiele">5. Benutzeroberflächen und Spiele</h2>
-<p>Spielobjekte werden in Variablen erstellt. <code>.init()</code> blendet sie ein, <code>.del()</code> entfernt sie; ein erneutes <code>.init()</code> zeigt sie wieder. Attribute wie <code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>color</code> und <code>value</code> lassen sich ändern.</p>
-<pre><code>/use ui
+f = fileh.open("notiz.txt", "r")
+inhalt = f.read()
+f.close()
+print(inhalt)</code></pre><p>Relative Pfade beziehen sich auf das aktuelle Arbeitsverzeichnis des gestarteten Programms, nicht automatisch auf den Speicherort der <code>.flz</code>-Datei. Prüfe bei Problemen das Arbeitsverzeichnis und Schreibrechte.</p><h3>JSON-Hilfsfunktionen</h3><p>Die native JSON-Schnittstelle ist bewusst klein: Sie nimmt vorhandenen JSON-Text plus Schlüsselnamen und extrahiert mit <code>fileh.json_string(text, key)</code> einen Textwert oder mit <code>fileh.json_number(text, key)</code> eine Zahl. Sie liest nicht selbstständig einen Dateipfad ein und ist kein vollständiger JSON-Parser: Verschachtelung, Arrays, Escaping und robuste Fehlerbehandlung sind nicht umfassend abgedeckt.</p><pre><code>/use fileh
+
+json_text = "{\"name\": \"Ada\", \"level\": 7}"
+name = fileh.json_string(json_text, "name")
+level = fileh.json_number(json_text, "level")
+print(name)
+print(level)</code></pre><p>Im dynamischen Modus kannst du Pythons normale JSON-Bibliothek verwenden:</p><pre><code>import json
+
+with open("spieler.json", encoding="utf-8") as f:
+    spieler = json.load(f)
+print(spieler["name"])</code></pre><p>Diese Importform schaltet das Programm in den dynamischen Python-Pfad. Der Flitz-Wrapper stellt kein <code>fileh.json_loads</code> und kein <code>fileh.json_load</code> bereit; verwende dafür <code>json.loads</code> beziehungsweise <code>json.load</code>.</p><div class="card warning">Der native <code>json_string</code>-Helfer sucht schlicht nach einem Schlüsseltext und dem folgenden Doppelpunkt. Verwende ihn nur für einfache JSON-Werte. Für verschachtelte oder escaped Daten nutze Pythons <code>json</code>-Modul.</div></section>
+
+<section id="sys"><p class="crumb">Kapitel 10</p><h2>Systemzugriff mit <code>sys</code></h2><p><code>/use sys</code> stellt zwei Operationen bereit:</p><table><thead><tr><th>Aufruf</th><th>Verhalten</th></tr></thead><tbody><tr><td><code>sys.run("Befehl")</code></td><td>Führt den Text als Shell-Befehl über <code>system()</code> beziehungsweise <code>os.system()</code> aus.</td></tr><tr><td><code>sys.exit(code)</code></td><td>Beendet das aktuelle Programm mit einem Statuscode.</td></tr></tbody></table><pre><code>/use sys
+
+sys.run("echo Flitz läuft")
+sys.exit(0)</code></pre><p>Ein Shell-Befehl läuft mit den Rechten des Benutzerkontos, das das Flitz-Programm gestartet hat. Er kann Dateien ändern, Programme starten und andere Aktionen ausführen, für die das Konto berechtigt ist. Schreibe keine ungeprüften Texteingaben in einen Shell-Befehl. Die Erweiterung stellt keinen Mikrofonzugriff, keine Audioaufnahme-API und keinen vollständigen Zugriff auf alle Betriebssystemfunktionen bereit.</p><div class="card warning">Führe nur Befehle aus, deren Wirkung du kennst. Bei <code>sys.run</code> wird die Shell nicht auf ein sicheres Teilset eingeschränkt.</div></section>
+
+<section id="ui"><p class="crumb">Kapitel 11</p><h2>Fenster und Benutzeroberflächen</h2><h3>Eine UI-Datei anlegen</h3><p>Eine UI-Datei beginnt mit <code>/use ui</code>. Für die aktuelle Widget-API verwende <code>fz.window(...)</code>, speichere jedes Element in einer Variablen und rufe am Ende <code>window.init()</code> auf. Das Fenster sammelt Widgets, die nach dem Erstellen automatisch hinzugefügt werden.</p><pre><code>/use ui
+
+window = fz.window("Meine erste App", width=520, height=360)
+titel = fz.label("Willkommen bei Flitz!")
+feld = fz.input("Dein Name")
+status = fz.label("Gib deinen Namen ein und klicke den Knopf.")
+knopf = fz.button("Begrüßen")
+knopf.on("click", "status.set_text('Hallo, ' + feld.value() + '!')")
+window.init()</code></pre><p>Eine UI-Datei wird als App gebaut mit:</p><pre><code>./flitz meine_app.flz --run</code></pre><h3>Alte, einfache UI-Syntax</h3><p>Der Compiler enthält außerdem eine einfache ältere Form mit Aufrufen wie <code>window("Titel", width=..., height=...)</code>, <code>text("Text")</code> und <code>button("OK", on_click="...")</code>. In dieser Form dürfen nur solche UI-Ausdrücke als einzelne Anweisungen stehen. Für neue Projekte ist die <code>fz</code>-API besser geeignet.</p><h3>Widgets und Methoden</h3><table><thead><tr><th>Erzeuger</th><th>Ergebnis</th><th>Wichtige Methoden</th></tr></thead><tbody><tr><td><code>fz.label(text)</code></td><td>Textanzeige</td><td><code>set_text(text)</code>, <code>hide()</code>, <code>show()</code>, <code>delete()</code>, <code>on(event, code)</code></td></tr><tr><td><code>fz.button(text)</code></td><td>Schaltfläche</td><td>Wie Label; typischer Eventname <code>click</code>; auch <code>set_enabled(bool)</code>.</td></tr><tr><td><code>fz.input(placeholder)</code></td><td>Eingabefeld</td><td><code>value()</code>, <code>set_value(text)</code>, Events <code>input</code> und <code>change</code>.</td></tr><tr><td><code>fz.image(pfad)</code></td><td>Bild</td><td><code>set_source(pfad)</code>, <code>hide()</code>, <code>show()</code>, <code>delete()</code>.</td></tr><tr><td><code>fz.sound(pfad)</code></td><td>Audioelement</td><td><code>play()</code>, <code>pause()</code>; Browser kann Playback erst nach Nutzeraktion zulassen.</td></tr><tr><td><code>fz.canvas(width=..., height=...)</code></td><td>HTML-Canvas</td><td><code>context()</code> gibt den 2D-Zeichenkontext zurück.</td></tr></tbody></table><p>Widgets entstehen als Variablenobjekte und werden beim Erstellen dem aktuellen Fenster hinzugefügt. <code>window.init()</code> zeigt das Fenster. Widgets besitzen kein eigenes <code>.init()</code>; zum Ein- und Ausblenden dienen <code>show()</code> und <code>hide()</code>, zum Entfernen <code>delete()</code>. In UI-Dateien ersetzt der Compiler <code>.del()</code> durch <code>.delete()</code>.</p><h3>Fenstersteuerung</h3><p>Das Fenster unterstützt <code>window.add(element)</code>, <code>window.set_title(text)</code>, <code>window.resize(width, height)</code> und <code>window.on(event, callback)</code>. Startgröße und Titel werden beim App-Bau aus den Konstanten im Quelltext ausgelesen. <code>resize</code> ändert die UI-Fläche im laufenden Fenster.</p></section>
+
+<section id="events"><p class="crumb">Kapitel 12</p><h2>Elemente, Änderungen und Events</h2><h3>Elemente verändern</h3><p>Ein UI-Element entsteht durch einen Fabrikaufruf und sollte einer Variablen zugewiesen werden. Widget-Änderungen laufen über Methoden wie <code>set_text</code> oder <code>set_value</code>. Spielobjekte besitzen zusätzlich veränderbare Eigenschaften wie <code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>color</code>, <code>value</code> und <code>size</code>.</p><pre><code>/use ui
+window = fz.window("Zähler", width=360, height=220)
+zahl = 0
+anzeige = fz.label("0")
+knopf = fz.button("+1")
+knopf.on("click", "zahl += 1; anzeige.set_text(String(zahl))")
+window.init()</code></pre><p>Der Handler wird als JavaScript-Text übergeben. Im UI-Modus sind Event- und Animationscode-Strings JavaScript, keine Flitz-Funktionskörper. Daher verwendet das Beispiel <code>String(zahl)</code> und JavaScript-Semikolons.</p><h3>Events an Widgets</h3><p><code>element.on(eventname, javascript_code)</code> bindet einen Browser-Eventhandler an das HTML-Element. Häufige Namen sind <code>click</code>, <code>input</code>, <code>change</code>, <code>keydown</code>, <code>keyup</code>, <code>focus</code> und <code>blur</code>. Der Handler erhält intern ein JavaScript-Eventobjekt namens <code>event</code>.</p><pre><code>feld.on("input", "status.set_text('Eingabe: ' + feld.value())")
+knopf.on("click", "alert('Geklickt')")</code></pre><p>Bei einem Widget muss der Handler im Quelltext als Textliteral übergeben werden. Für Spielevents kann dagegen eine mit <code>def</code> definierte Funktion registriert werden.</p></section>
+
+<section id="spiele"><p class="crumb">Kapitel 13</p><h2>2D-Spiele bauen</h2><h3>Grundgerüst</h3><p>Erstelle zuerst das Spielobjekt und danach Sprites, Formen oder Sounds. Spielobjekte werden in Variablen gespeichert. <code>.init()</code> meldet ein sichtbares Objekt beim Spiel an, <code>.del()</code> blendet es aus und entfernt es aus der Zeichenliste; ein erneuter Aufruf von <code>.init()</code> fügt es wieder ein.</p><pre><code>/use ui
 
 game = fz.game("Mein Spiel", width=420, height=640)
-bird = fz.circle(110, 280, 14, "#ffd633")
-pipe = fz.rect(320, 0, 55, 250, "#43a047")
-bird.init()
-pipe.init()
+vogel = fz.circle(110, 280, 14, "#ffd633")
+rohr = fz.rect(320, 0, 55, 250, "#43a047")
+vogel.init()
+rohr.init()
 
 def update(dt):
-    bird.y += 120 * dt
+    vogel.y += 120 * dt
 
 def draw(dt):
     game.clear("#70c5ce")
 
 def jump(event):
-    bird.y -= 30
+    vogel.y -= 30
 
 game.on("update", update)
 game.on("draw", draw)
 game.on("keydown", jump)
-game.run()</code></pre>
-<p>Spiel-Events sind <code>update</code>, <code>draw</code>, <code>keydown</code>, <code>keyup</code> und <code>click</code>. <code>update(dt)</code> erhält die seit dem letzten Bild vergangene Zeit in Sekunden. Das Beispiel <code>examples/ui/flappy_game.flz</code> zeigt Schwerkraft, Rohre, Kollision, Punktestand und Neustart.</p>
-<pre><code>./flitz examples/ui/flappy_game.flz --run</code></pre>
+game.run()</code></pre><h3>Spielobjekte</h3><table><thead><tr><th>Fabrik</th><th>Argumente</th><th>Eigenschaften / Verhalten</th></tr></thead><tbody><tr><td><code>fz.rect(x, y, width, height, color)</code></td><td>Position, Größe, Füllfarbe</td><td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>color</code>.</td></tr><tr><td><code>fz.circle(x, y, radius, color)</code></td><td>Mittelpunkt, Radius, Füllfarbe</td><td><code>x</code>, <code>y</code>, <code>radius</code>, <code>color</code>.</td></tr><tr><td><code>fz.text(x, y, text, color, size)</code></td><td>Position, Inhalt, Farbe, Schriftgröße</td><td>Inhalt in <code>value</code>; dazu <code>x</code>, <code>y</code>, <code>color</code>, <code>size</code>.</td></tr><tr><td><code>fz.sprite(path, x=..., y=..., width=..., height=...)</code></td><td>Bilddateipfad und optionale Eigenschaften</td><td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>; zeichnet geladenes Bild.</td></tr><tr><td><code>fz.sound(path)</code></td><td>Audiodatei</td><td><code>play()</code>, <code>pause()</code>, Eigenschaften <code>volume</code> und <code>loop</code>.</td></tr></tbody></table><h3>Spielschleife und Ereignisse</h3><p><code>game.run()</code> startet die Animationsschleife; <code>game.init()</code> ist ein Alias dafür. In jedem Frame ruft Flitz erst <code>update(dt, event)</code>, dann <code>draw(dt, event)</code> auf und zeichnet danach alle initialisierten Spielobjekte. <code>dt</code> ist vergangene Zeit in Sekunden, begrenzt auf höchstens 0,05 Sekunden pro Frame. Das zweite Argument enthält unter anderem <code>dt</code>, <code>keys</code> und <code>game</code>.</p><p>Unterstützte Eventnamen: <code>update</code>, <code>draw</code>, <code>keydown</code>, <code>keyup</code> und <code>click</code>. Bei Tastaturereignissen enthält <code>game.keys</code> Tastenstatus wie <code>Space</code> oder <code>ArrowUp</code>. Klicks werden vom Spielfeld-Canvas ausgelöst.</p><pre><code>punkte = 0
 
-<h2 id="editor">6. VS Code</h2>
-<p>Die Erweiterung ordnet <code>.flz</code> der Sprache Flitz zu, hebt Syntax hervor und bietet Snippets sowie „Flitz: Kompilieren“ und „Flitz: Kompilieren und starten“. Öffne den Flitz-Projektordner in VS Code. Falls der Compiler nicht gefunden wird, setze <code>flitz.compilerPath</code> auf <code>src/flitz.py</code> oder den Starter <code>flitz</code>.</p>
+def update(dt, event):
+    if event.keys["Space"]:
+        vogel.y -= 200 * dt
 
-<h2 id="grenzen">7. Wie Flitz Programme ausführt</h2>
-<ul><li>Einfachere numerische Programme im unterstützten Teilbereich werden mit Clang++ nativ kompiliert.</li><li>Programme mit dynamischen Werten, Listen, Dictionaries, Funktionen und vielen Python-Konstrukten werden über Python 3 ausgeführt. Sie sind dadurch flexibel, aber nicht schneller als CPython.</li><li>UI- und Spielprogramme werden als macOS-App gebaut. Die 2D-Spiel-API hat derzeit keine vollständige Physik-Engine, Tilemaps oder Gamepad-Unterstützung.</li><li>JSON-Dateien können über `fileh` gelesen/geschrieben werden; die JSON-Hilfen liefern einfache Werte zu Schlüsseln, sind aber kein vollständiges JSON-Objektmodell.</li></ul>
-<p class="note">Flitz ist ein wachsendes Sprachprojekt. Prüfe bei Beispielen die aktuelle README und den Compilerstand im Projekt.</p>
-</main><footer>Flitz-Dokumentation · Stand der Projektdateien</footer>
-</body></html>
+def draw(dt, event):
+    game.clear("#70c5ce")
+    game.text("Punkte: " + String(punkte), 12, 28, "#ffffff", 20)
+
+game.on("update", update)
+game.on("draw", draw)</code></pre><h3>Zeichen- und Kollisionsfunktionen</h3><table><thead><tr><th>Methode</th><th>Beschreibung</th></tr></thead><tbody><tr><td><code>game.clear(color)</code></td><td>Füllt die ganze Spielfläche mit einer Farbe.</td></tr><tr><td><code>game.rect(x, y, w, h, color)</code></td><td>Zeichnet direkt ein Rechteck.</td></tr><tr><td><code>game.circle(x, y, radius, color)</code></td><td>Zeichnet direkt einen Kreis.</td></tr><tr><td><code>game.text(text, x, y, color, size)</code></td><td>Zeichnet Text; <code>y</code> ist die Canvas-Text-Baseline.</td></tr><tr><td><code>game.draw(sprite)</code></td><td>Zeichnet ein Spriteobjekt direkt.</td></tr><tr><td><code>game.collides(a, b)</code></td><td>Prüft rechteckige Überlappung anhand von <code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>.</td></tr><tr><td><code>game.random()</code></td><td>Gibt eine Zufallszahl von 0 bis kleiner als 1 zurück.</td></tr><tr><td><code>game.add(objekt)</code></td><td>Weist Objekten das Spiel zu, wenn sie nicht nach dem Spielobjekt erzeugt wurden.</td></tr></tbody></table><h3>Beispielspiel</h3><p>Im Repository findest du <code>examples/ui/flappy_game.flz</code> als Startpunkt für Bewegung, Schwerkraft, Hindernisse, Kollision, Punktestand und Neustart. Starten:</p><pre><code>./flitz examples/ui/flappy_game.flz --run</code></pre><div class="card warning">Die Spiel-API ist eine kleine Canvas-Umgebung, kein Ersatz für Pygame oder eine vollständige Engine. Es gibt keine eingebaute Physik-Engine, Tilemaps, Szenenverwaltung, Partikelsysteme, Gamepad-API oder Ressourcen-Pipeline. Bewegungs- und Kollisionslogik musst du selbst programmieren.</div></section>
+
+<section id="app"><p class="crumb">Kapitel 14</p><h2>Eine macOS-App erstellen</h2><p>Setze <code>/use ui</code> an den Dateianfang und baue mit dem Starter. <code>--run</code> baut zunächst die App und öffnet sie danach:</p><pre><code>./flitz examples/ui/hallo_ui.flz --run</code></pre><p>Der Build legt normalerweise ein App-Paket wie <code>build/apps/hallo_ui.app</code> und eine Swift-Datei daneben an. Die Swift-Datei erzeugt den Cocoa-Fensterrahmen und lädt die Oberfläche in WebKit. Die App ist für macOS; der Builder erzeugt keine Windows- oder Linux-Anwendung und keine DMG-Datei. Ein DMG lässt sich separat mit macOS-Werkzeugen aus der fertigen App erstellen.</p><p>Setze Titel, Breite und Höhe beim Aufruf von <code>fz.window</code> oder <code>fz.game</code>. Verwende konstante Zahlenwerte, damit der App-Builder sie auslesen kann.</p></section>
+
+<section id="vscode"><p class="crumb">Kapitel 15</p><h2>VS-Code-Erweiterung</h2><p>Im Verzeichnis <code>vscode-extension/</code> liegen Erweiterungsquellen für <code>.flz</code>-Dateien, Syntaxhervorhebung, Snippets und Compiler-Befehle. Öffne den Flitz-Projektordner in VS Code. Die Erweiterung sucht dort nach <code>src/flitz.py</code> oder dem Starter <code>flitz</code>.</p><h3>Installation aus VSIX</h3><ol><li>Falls im Repository ein VSIX-Paket vorhanden ist, installiere es über <strong>Extensions → … → Install from VSIX…</strong> in VS Code.</li><li>Alternativ im Terminal: <code>code --install-extension PFAD_ZUR_DATEI.vsix</code>.</li><li>Öffne danach eine <code>.flz</code>-Datei. Nutze die Befehlspalette für <strong>Flitz: Kompilieren</strong> oder <strong>Flitz: Kompilieren und starten</strong>.</li></ol><p>Ist der Compiler nicht auffindbar, setze die Einstellung <code>flitz.compilerPath</code> auf einen passenden lokalen Pfad, zum Beispiel <code>src/flitz.py</code> oder den Starter <code>flitz</code>. Prüfe den tatsächlichen Inhalt von <code>vscode-extension/</code>, wenn du ein VSIX-Paket suchst.</p></section>
+
+<section id="fehler"><p class="crumb">Kapitel 16</p><h2>Fehler finden und beheben</h2><table><thead><tr><th>Meldung / Symptom</th><th>Prüfung und Lösung</th></tr></thead><tbody><tr><td><code>python3: command not found</code></td><td>Python 3 installieren oder sicherstellen, dass <code>python3</code> im <code>PATH</code> liegt.</td></tr><tr><td><code>clang++: command not found</code></td><td>Xcode Command Line Tools installieren und Entwicklerwerkzeuge korrekt auswählen.</td></tr><tr><td><code>swiftc: command not found</code></td><td>Swift/Xcode Command Line Tools installieren. UI-App-Builds benötigen <code>swiftc</code>.</td></tr><tr><td><code>Native Flitz-Fenster ... nur auf macOS</code></td><td>Der UI-App-Builder unterstützt aktuell macOS, nicht andere Plattformen.</td></tr><tr><td><code>/use ... muss ... angegeben werden</code></td><td>Die passende Direktive an den Dateianfang setzen, vor alle normalen Anweisungen.</td></tr><tr><td><code>Erweiterung ... noch nicht verfügbar</code></td><td>Nur <code>ui</code>, <code>math</code>, <code>fileh</code> und <code>sys</code> sind eingebaut.</td></tr><tr><td>Datei nicht gefunden / falscher Pfad</td><td>Prüfe, ob du im richtigen Arbeitsverzeichnis bist. Relative Pfade beziehen sich auf das Terminalverzeichnis.</td></tr><tr><td>App startet, aber Bild oder Ton fehlt</td><td>Prüfe den Dateipfad und unterstützte Browserformate. Audio kann eine Benutzeraktion benötigen.</td></tr><tr><td>„Nicht unterstützter Ausdruck“</td><td>Terminalprogramme können oft den dynamischen Pfad nutzen. UI-Dateien unterstützen nur die beschriebene UI-Teilmenge.</td></tr><tr><td>Falsche JSON-Werte oder leere Texte</td><td>Der native JSON-Helfer ist sehr einfach. Für verschachtelte oder escaped JSON-Daten Pythons <code>json</code>-Modul verwenden.</td></tr></tbody></table><p>Wenn du einen Fehler meldest, füge die vollständige Compiler-Ausgabe, den Befehl, die Betriebssystemversion und ein minimales Beispiel der betroffenen <code>.flz</code>-Datei hinzu.</p></section>
+
+<section id="referenz"><p class="crumb">Kapitel 17</p><h2>Sprachreferenz, unterstützte Bereiche und Grenzen</h2><h3>In Flitz eingebaut</h3><ul><li><code>.flz</code>-Quelldateien und Direktiven <code>/use ui</code>, <code>/use math</code>, <code>/use fileh</code>, <code>/use sys</code>.</li><li>Nativer C++-Build für einen einfachen Teilbereich: Variablen, Zahlenausdrücke, Vergleiche, <code>if</code>/<code>else</code>, <code>for</code>/<code>range</code>, einfache Funktionen, Listen, Dictionaries, Ausgabe und begrenzte Erweiterungsfunktionen.</li><li>Dynamischer Python-Laufzeitpfad für viele Python-Konstrukte, gemischte Typen, Listen und Dictionaries, Funktionen mit normalen Argumenten und allgemeine Rückgabewerte.</li><li>macOS-App-Wrapper für UI- und Canvas-Spielcode.</li><li>VS-Code-Sprachunterstützung über das separate Erweiterungsverzeichnis.</li></ul><h3>Was Flitz nicht vollständig implementiert</h3><p>Flitz implementiert nicht selbst sämtliche Python-Built-ins oder Standardbibliotheken. Im dynamischen Modus nutzt es Python; im nativen Modus ist nur eine Teilmenge implementiert. Die UI-Übersetzung unterstützt nicht beliebige Python-Programme und hat eigene erlaubte Ausdrücke und Anweisungen. <code>/use sys</code> bietet Shell-Ausführung und Beenden, keinen allgemeinen Zugriff auf Mikrofon oder alle Systemdienste. Die Spiel-API ist klein und enthält keine vollständige Spiele-Engine. Der Build erstellt kein DMG, keinen Windows-Build und keinen automatischen Installer.</p><h3>Beispiele im Repository</h3><table><thead><tr><th>Pfad</th><th>Inhalt</th></tr></thead><tbody><tr><td><code>examples/terminal/listen_funktionen.flz</code></td><td>Listen, Dictionaries und Funktionen.</td></tr><tr><td><code>examples/terminal/dynamic_typen.flz</code></td><td>Gemischte Typen und dynamischer Python-Pfad.</td></tr><tr><td><code>examples/extensions/beispiel_math.flz</code></td><td>Mathefunktionen.</td></tr><tr><td><code>examples/extensions/beispiel_fileh.flz</code></td><td>Textdatei schreiben und lesen.</td></tr><tr><td><code>examples/extensions/beispiel_sys.flz</code></td><td>Systembefehl ausführen.</td></tr><tr><td><code>examples/ui/hallo_ui.flz</code></td><td>Fenster, Label, Eingabefeld, Button und Klickaktion.</td></tr><tr><td><code>examples/ui/flappy_game.flz</code></td><td>Canvas-Spiel mit Spielobjekten und Events.</td></tr></tbody></table><p>Die README im Repository enthält eine kompakte Übersicht. Für Fragen zum konkreten Compilerstand ist <code>src/flitz.py</code> die maßgebliche Implementierung.</p></section>
+<nav class="chapter-nav" aria-label="Kapitelnavigation"><a href="#oben">↑ Zur Kapitelübersicht</a><a href="https://github.com/SoelDrozdz/Flitz_Lang">Quellcode auf GitHub ↗</a></nav>
+</main></div>
+<footer>Flitz-Handbuch · Stand: Projektdateien zum Zeitpunkt der Erstellung dieser Anleitung · <a href="#oben">Zurück nach oben</a></footer>
+</body>
+</html>
