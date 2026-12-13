@@ -1,0 +1,8 @@
+/use fileh
+f = fileh.open("notiz.txt", "w")
+f.write("Hallo aus Flitz!\n")
+f.close()
+f = fileh.open("notiz.txt", "r")
+inhalt = f.read()
+f.close()
+print(inhalt)

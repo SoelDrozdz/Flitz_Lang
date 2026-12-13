@@ -1,0 +1,80 @@
+/use ui
+
+game = fz.game("Flitz Flappy", width=420, height=640)
+bird = fz.circle(110, 280, 14, "#ffd633")
+pipe_top = fz.rect(420, 0, 55, 250, "#43a047")
+pipe_bottom = fz.rect(420, 415, 55, 225, "#43a047")
+ground = fz.rect(0, 596, 420, 44, "#d8b36a")
+score_text = fz.text(15, 32, "Punkte: 0", "#ffffff", 20)
+
+bird.velocity = 0
+game.score = 0
+game.over = False
+game.pipe_scored = False
+bird.init()
+pipe_top.init()
+pipe_bottom.init()
+ground.init()
+score_text.init()
+
+def reset():
+    bird.x = 110
+    bird.y = 280
+    bird.velocity = 0
+    bird.init()
+    pipe_top.x = game.width
+    pipe_top.height = 250
+    pipe_bottom.x = game.width
+    pipe_bottom.y = 415
+    pipe_bottom.height = 225
+    game.score = 0
+    game.over = False
+    game.pipe_scored = False
+    score_text.value = "Punkte: 0"
+
+def jump(event):
+    if game.over == True:
+        reset()
+    bird.velocity = -390
+
+def update(dt):
+    if game.over == True:
+        return
+
+    bird.velocity += 1150 * dt
+    bird.y += bird.velocity * dt
+    pipe_top.x -= 155 * dt
+    pipe_bottom.x = pipe_top.x
+
+    if pipe_top.x + pipe_top.width < bird.x and game.pipe_scored == False:
+        game.score += 1
+        game.pipe_scored = True
+        score_text.value = "Punkte: " + game.score
+
+    if pipe_top.x < -pipe_top.width:
+        pipe_top.x = game.width
+        pipe_top.height = 100 + game.random() * 260
+        pipe_bottom.x = game.width
+        pipe_bottom.y = pipe_top.height + 165
+        pipe_bottom.height = game.height - pipe_bottom.y - 44
+        game.pipe_scored = False
+
+    if game.collides(bird, pipe_top) or game.collides(bird, pipe_bottom):
+        game.over = True
+        bird.del()
+    if bird.y < 14 or bird.y > game.height - 58:
+        game.over = True
+        bird.del()
+
+def draw(dt):
+    game.clear("#70c5ce")
+    if game.over == True:
+        game.text("Game Over - klicken zum Neustart", 28, 320, "#ffffff", 18)
+    else:
+        game.text("Leertaste oder klicken", 15, game.height - 12, "#ffffff", 16)
+
+game.on("update", update)
+game.on("draw", draw)
+game.on("keydown", jump)
+game.on("click", jump)
+game.init()

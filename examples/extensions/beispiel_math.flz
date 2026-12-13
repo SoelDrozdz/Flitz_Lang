@@ -1,0 +1,5 @@
+/use math
+radius = 3.0
+flaeche = math.pi * math.pow(radius, 2)
+print(flaeche)
+print(math.sqrt(81))

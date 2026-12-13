@@ -1,0 +1,11 @@
+def beschreibe(wert, prefix):
+    return prefix + str(wert)
+
+werte = [12, 3.5, "hallo", True]
+werte.append(False)
+print(werte)
+
+person = {"name": "Mira", "alter": 27, "aktiv": True, "groesse": 1.72}
+print(person)
+print(beschreibe(person["name"], "Hallo, "))
+print(sorted([3, 1, 2]))

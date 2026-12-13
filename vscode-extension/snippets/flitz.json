@@ -1,0 +1,5 @@
+{
+  "Flitz UI window": {"prefix":"uiwindow","body":["/use ui","window = fz.window(\"${1:Meine App}\", width=${2:520}, height=${3:360})","titel = fz.label(\"${4:Hallo!}\")","knopf = fz.button(\"${5:Klick mich}\")","knopf.on(\"click\", \"titel.set_text('Geklickt!')\")","window.init()"],"description":"Erstellt ein einfaches Flitz-Fenster"},
+  "Flitz function": {"prefix":"def","body":["def ${1:name}(${2:wert}):","    return ${3:wert}"],"description":"Flitz-Funktion"},
+  "Flitz math extension": {"prefix":"usemath","body":["/use math","${1:print(math.sqrt(9))}"],"description":"Aktiviert Flitz-Mathematik"}
+}

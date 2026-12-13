@@ -1,0 +1,2 @@
+/use sys
+sys.run("echo Flitz sys ist aktiv")

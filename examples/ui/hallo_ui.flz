@@ -1,0 +1,8 @@
+/use ui
+window = fz.window("Meine erste App", width=520, height=360)
+titel = fz.label("Willkommen bei Flitz!")
+feld = fz.input("Dein Name")
+status = fz.label("Gib deinen Namen ein und klicke den Knopf.")
+knopf = fz.button("Begrüßen")
+knopf.on("click", "status.set_text('Hallo, ' + feld.value() + '!')")
+window.init()

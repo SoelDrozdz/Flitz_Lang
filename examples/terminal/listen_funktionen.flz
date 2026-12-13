@@ -1,0 +1,13 @@
+def quadrat(x):
+    return x * x
+
+werte = [1, 2, 3]
+werte.append(quadrat(4))
+print(werte)
+print(len(werte))
+print(sum(werte))
+
+punkte = {"x": 3, "y": 7}
+punkte["x"] = quadrat(5)
+print(punkte)
+print(punkte["x"])

@@ -1,0 +1,32 @@
+{
+  "name": "flitz-language",
+  "displayName": "Flitz Language",
+  "description": "Syntax support and build commands for the Flitz language.",
+  "version": "0.1.0",
+  "publisher": "flitz-local",
+  "license": "MIT",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Programming Languages"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:flitz"],
+  "contributes": {
+    "languages": [{
+      "id": "flitz", "aliases": ["Flitz", "flitz"], "extensions": [".flz"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{ "language": "flitz", "scopeName": "source.flitz", "path": "./syntaxes/flitz.tmLanguage.json" }],
+    "snippets": [{ "language": "flitz", "path": "./snippets/flitz.json" }],
+    "commands": [
+      { "command": "flitz.compile", "title": "Flitz: Kompilieren" },
+      { "command": "flitz.run", "title": "Flitz: Kompilieren und starten" }
+    ],
+    "keybindings": [{ "command": "flitz.run", "key": "ctrl+f5", "mac": "cmd+alt+r", "when": "editorLangId == flitz" }],
+    "configuration": {
+      "title": "Flitz",
+      "properties": {
+        "flitz.compilerPath": { "type": "string", "default": "", "description": "Optionaler Pfad zum Flitz-Starter oder zu src/flitz.py." },
+        "flitz.optimize": { "type": "boolean", "default": true, "description": "Native Terminalprogramme mit -O optimieren." }
+      }
+    }
+  }
+}

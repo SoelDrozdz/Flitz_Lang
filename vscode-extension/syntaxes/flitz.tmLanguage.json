@@ -1,0 +1,18 @@
+{
+  "scopeName": "source.flitz",
+  "patterns": [
+    {"include":"#directive"}, {"include":"#comment"}, {"include":"#string"},
+    {"include":"#number"}, {"include":"#keyword"}, {"include":"#function"},
+    {"include":"#builtin"}, {"include":"#constant"}
+  ],
+  "repository": {
+    "directive": {"match":"^\\s*/use\\s+(ui|math|fileh|sys)\\b","name":"keyword.control.directive.flitz"},
+    "comment": {"match":"#.*$","name":"comment.line.number-sign.flitz"},
+    "string": {"name":"string.quoted.double.flitz","begin":"\"","end":"\"","patterns":[{"match":"\\\\.","name":"constant.character.escape.flitz"}]},
+    "number": {"match":"\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b","name":"constant.numeric.flitz"},
+    "keyword": {"match":"\\b(def|return|if|elif|else|for|while|in|and|or|not|is|pass|break|continue|True|False|None)\\b","name":"keyword.control.flitz"},
+    "function": {"match":"(?<=\\bdef\\s)[A-Za-z_][A-Za-z0-9_]*","name":"entity.name.function.flitz"},
+    "builtin": {"match":"\\b(print|range|len|sum|min|max|abs|sorted|enumerate|zip|str|int|float|bool|list|dict|open)\\b","name":"support.function.builtin.flitz"},
+    "constant": {"match":"\\b(fz|math|fileh|sys)\\b","name":"support.module.flitz"}
+  }
+}
